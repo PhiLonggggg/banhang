@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<div class="container">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span class="brand-name">FoodShip</span>
+  </div>
+
+  <div class="card">
+
+    <!-- LOGIN -->
+    <div id="login-form" class="form active">
+      <div class="form-header">
+        <h1>Chào mừng trở lại</h1>
+        <p>Đăng nhập để tiếp tục</p>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label>Mật khẩu</label>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <div id="login-msg" class="msg"></div>
+      <button class="btn-primary" onclick="login()">
+        <span>Đăng nhập</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="links">
+        <span onclick="showForm('register-form')">Tạo tài khoản mới</span>
+        <span class="sep">·</span>
+        <span onclick="showForm('forgot-form')">Quên mật khẩu?</span>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="register-form" class="form">
+      <div class="form-header">
+        <h1>Tạo tài khoản</h1>
+        <p>Miễn phí, chỉ mất 30 giây</p>
+      </div>
+      <div class="field">
+        <label>Họ và tên</label>
+        <input id="reg-name" type="text" placeholder="Nguyễn Văn A" autocomplete="name">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input id="reg-email" type="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label>Mật khẩu</label>
+        <input id="reg-password" type="password" placeholder="Tối thiểu 6 ký tự">
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        <div class="strength-label" id="strength-label"></div>
+      </div>
+      <div class="field">
+        <label>Xác nhận mật khẩu</label>
+        <input id="reg-confirm" type="password" placeholder="Nhập lại mật khẩu">
+      </div>
+      <div id="register-msg" class="msg"></div>
+      <button class="btn-primary" onclick="register()">
+        <span>Tạo tài khoản</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="links">
+        <span onclick="showForm('login-form')">← Quay lại đăng nhập</span>
+      </div>
+    </div>
+
+    <!-- FORGOT -->
+    <div id="forgot-form" class="form">
+      <div class="form-header">
+        <h1>Khôi phục mật khẩu</h1>
+        <p>Nhập email để nhận link đặt lại</p>
+      </div>
+      <div class="field">
+        <label>Email đã đăng ký</label>
+        <input id="forgot-email" type="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div id="forgot-msg" class="msg"></div>
+      <button class="btn-primary" onclick="forgot()">
+        <span>Gửi yêu cầu</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l5-5m0 0l5 5M7 3v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90 8 8)"/><path d="M13 4H3a1 1 0 00-1 1v6a1 1 0 001 1h10a1 1 0 001-1V5a1 1 0 00-1-1z" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <div class="links">
+        <span onclick="showForm('login-form')">← Quay lại đăng nhập</span>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="success-form" class="form">
+      <div class="success-screen">
+        <div class="success-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 16l7 7L26 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h1 id="success-title">Thành công!</h1>
+        <p id="success-msg">Chào mừng bạn.</p>
+        <button class="btn-primary" onclick="showForm('login-form')" style="margin-top:1.5rem">
+          <span>Tiếp tục</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">© 2026 MyApp · <a href="#">Điều khoản</a> · <a href="#">Bảo mật</a></div>
+</div>
+
+<script src="/js/auth.js"></script>
+</body>
+</html>

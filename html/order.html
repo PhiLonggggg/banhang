@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt đồ uống</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/order.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-dot"></span>
+      <span>ShipNow</span>
+    </div>
+    <div class="header-right">
+      <span class="user-name" id="user-greeting">Xin chào!</span>
+      <button class="cart-btn" onclick="toggleCart()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Giao hàng trong 20 phút ⚡</div>
+    <h1>Cà phê &amp; Trà sữa<br>tươi ngon mỗi ngày</h1>
+    <p>Đặt đồ uống yêu thích, giao tận nơi nhanh chóng</p>
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search-input" placeholder="Tìm đồ uống..." oninput="filterProducts()">
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- CATEGORIES -->
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterCategory('all', this)">Tất cả</button>
+    <button class="cat-btn" onclick="filterCategory('coffee', this)">☕ Cà phê</button>
+    <button class="cat-btn" onclick="filterCategory('tea', this)">🧋 Trà sữa</button>
+    <button class="cat-btn" onclick="filterCategory('cake', this)">🍰 Bánh ngọt</button>
+    <button class="cat-btn" onclick="filterCategory('juice', this)">🥤 Nước ép</button>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="products-grid" id="products-grid"></div>
+
+</main>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h2>Giỏ hàng</h2>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty" id="cart-empty">
+      <div class="empty-icon">🛒</div>
+      <p>Giỏ hàng trống</p>
+      <span>Thêm đồ uống yêu thích nhé!</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-summary">
+      <div class="summary-row"><span>Tạm tính</span><span id="subtotal">0đ</span></div>
+      <div class="summary-row"><span>Phí giao hàng</span><span>15.000đ</span></div>
+      <div class="summary-row total"><span>Tổng cộng</span><span id="total">0đ</span></div>
+    </div>
+    <div class="delivery-info">
+      <input type="text" placeholder="Địa chỉ giao hàng..." id="delivery-addr">
+      <input type="text" placeholder="Ghi chú (không bắt buộc)" id="delivery-note">
+    </div>
+    <button class="order-btn" onclick="placeOrder()">Đặt hàng ngay →</button>
+  </div>
+</aside>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-icon">✓</div>
+    <h3>Đặt hàng thành công!</h3>
+    <p id="modal-msg">Đơn hàng của bạn đang được chuẩn bị.</p>
+    <div class="order-id" id="order-id"></div>
+    <button class="modal-btn" onclick="closeModal()">Tiếp tục mua</button>
+  </div>
+</div>
+
+<script src="/js/order.js"></script>
+</body>
+</html>
